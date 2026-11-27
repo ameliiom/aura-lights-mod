@@ -1,19 +1,19 @@
-id = "netfeez_aurora_lights"
-name = "Aurora Lights"
-version = "0.1.5"
-description = "Dynamic glow for held and dropped light sources, optional colors, and a faint violet halo for enchanted gear."
-authors = ["NetFeez"]
+id = "lights"
+name = "Lights"
+version = "0.2.0"
+description = "A light you hold lights the world around you, for your friends too; glowing items dropped or in frames light their spot. Light only: no blocks placed."
+authors = ["NetFeez", "ameliiom"]
 license = "Apache-2.0"
-homepage = "https://github.com/netfeez/aura-lights-mod"
-issues = "https://github.com/netfeez/aura-lights-mod/issues"
-credits = "Companion shader repo: https://github.com/netfeez/aura-bloom-shader"
+homepage = "https://github.com/ameliiom/aura-lights-mod"
+issues = "https://github.com/ameliiom/aura-lights-mod/issues"
+credits = "Forked from Aurora Lights 0.1.5 by NetFeez (Apache-2.0): https://github.com/NetFeez/aura-lights-mod"
 api = "0.2"
 side = "client"
 capabilities = ["registries"]
 
 [native]
 game = "26.3"
-horizon = "f1bb66f353cf67f2aa4665293fc75c8d91186fc7"
+horizon = "f037744a79f9982c47876f49c5a3067279f88706"
 mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"
 
 [[native.mixin]]

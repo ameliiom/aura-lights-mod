@@ -1,76 +1,31 @@
-# Aurora Lights
+# Lights
 
-Native Horizon mod that adds dynamic glow to light sources in your hand, dropped luminous items and
-items displayed in frames. It can also tint that light and add a faint violet halo to enchanted gear.
+For [Horizon](https://playhorizon.dev) (Minecraft: Java Edition 26.3 in Rust). A light you hold lights the world around you, and your friend's torch lights the cave for you too. A glowing item lying on the ground or set in an item frame lights its spot.
 
-Repo: https://github.com/netfeez/aura-lights-mod
-Companion shader repo: https://github.com/netfeez/aura-bloom-shader
+Lights only glows: it never places a block. Placing a torch with a right-click is [Hands](https://github.com/ameliiom/hands)' **Torch Hand**.
 
-## Installation
+A fork of [Aurora Lights](https://github.com/NetFeez/aura-lights-mod) 0.1.5 by NetFeez (Apache-2.0); see [NOTICE](NOTICE) for what changed.
 
-Download `netfeez_aurora_lights-0.1.5.hmod` and its `.minisig` from the
-[v0.1.5 release](https://github.com/NetFeez/aura-lights-mod/releases/tag/v0.1.5). You can also add
-this repository's URL in the launcher's **Add a native mod from GitHub** field: native mods are the
-only kind that field accepts.
-
-1. Copy the `.hmod` into the `mods` folder of your Horizon instance and enable it.
-2. As a native mod, the launcher will ask you to trust the Rust source before building it.
-
-The mod id is `netfeez_aurora_lights`.
-
-### Which Horizon build
-
-Version 0.1.5 is pinned to Horizon `f1bb66f353cf67f2aa4665293fc75c8d91186fc7` and Mixins
-`e59da9094f0c2fdda6c627fe9eff22dec6a906f0`: the **Nov 22 Nightly**. If the launcher says "Made for
-the Nov 22 update; you play the Nov 21 update", you are on an older Nightly; use the
-[v0.1.4 release](https://github.com/NetFeez/aura-lights-mod/releases/tag/v0.1.4), which is pinned to
-the Nov 21 build. The launcher can build a native mod for another build when the API surface it uses
-has not changed, but using the matching version avoids the warning.
-
-Version 0.1.5 keeps the behaviour of 0.1.4: overlapping light sources are scaled so the result stays
-close to the brightest source, with each light keeping its own colour, radius and position. A faint
-enchanted halo no longer dims nearby frames or dropped items, a weaker held light no longer flattens
-a brighter one, and the local player's entity id is read once per frame instead of resolving every
-cached mob, so crowded servers stay linear. The SDK change from 0.1.4 is additive; no code changes
-were needed.
-
-## Settings
-
-All settings appear in the game's mod menu and are in English when the game language is English.
+## Settings (Options > Mods > Lights)
 
 | Setting | Default | What it does |
 |---|---|---|
-| Other players | On | Shows the held-item glow for nearby players. |
-| Dropped items | On | Shows glow for replicated dropped luminous items, even without a server-side mod. |
-| Light colors | Off | Tints this mod's glow and the colored block light from the companion shader. |
-| Enchanted glow | On | Adds a violet halo to enchanted items and armor, including framed items. |
-| Item frames | On | Shows glow for luminous items displayed in item frames. |
+| Other players' lights | On | A light in another player's hand lights the world around them. |
+| Dropped items | On | A glowing item lying on the ground lights its spot. |
+| Item frames | On | A glowing item in an item frame lights its spot. |
+| Tinted light | Off | Tints the light by its source (warm torch, blue soul fire). Not Minecraft's own look. |
+| Enchanted halo | Off | A faint glow around enchanted gear. Not Minecraft's own look. |
 
-Turn on **Light colors** if you want colored light instead of white.
+English, Arabic and Spanish.
 
-## Compatibility
+## Install
 
-This mod works with the Aurora Bloom shader repo. That shader reads the colored light emitted here
-to light water, blocks and entities. Only one shader pack can be active at a time, so select that one
-only.
+1. Copy `lights.hmod` into `%APPDATA%\horizon\horizon-native-mods\`.
+2. Add the line `mod.lights:true` to `%APPDATA%\horizon\horizon-mods.txt`.
+3. Build: the launcher's Mods page **Build**, or `horizon-launcher native-build --instance horizon --trust-native-code`. A native mod runs with your rights: install it only from a source you trust.
 
-Do not also enable **Horizon Extras > Dynamic Lights**: both systems would emit duplicate lights.
+Client only. Built for Horizon Nightly `f037744` (2026-11-21).
 
-The enchantment halo cannot change the vanilla glint because the shader API does not expose that
-mask. The mod emits the halo as colored light and the shader displays it.
+## Licence
 
-## Languages
-
-- English: `assets/netfeez_aurora_lights/lang/en_us.json`
-- Spanish: `assets/netfeez_aurora_lights/lang/es_es.json`
-
-Spanish game variants use the same `es_es.json` file.
-
-## Verification
-
-```sh
-cargo horizon-mod check
-cargo horizon-mod build
-```
-
-The resulting package is saved as `target/horizon-mod/netfeez_aurora_lights.hmod`.
+Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Not affiliated with the Horizon project.

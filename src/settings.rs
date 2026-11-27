@@ -1,66 +1,82 @@
-use mod_api::{ClientHost, Registrar, SettingSpec};
+//! Settings (Options > Mods > Lights): one on/off switch each, read through the same spec that
+//! registers it.
+use mod_api::{ClientHost, Registrar, SettingSpec, SettingValue};
 
+pub(crate) const MOD_ID: &str = "lights";
 pub(crate) const OTHER_PLAYERS: &str = "other_players";
 pub(crate) const DROPPED_ITEMS: &str = "dropped_items";
 pub(crate) const LIGHT_COLORS: &str = "light_colors";
 pub(crate) const ENCHANTED_GLOW: &str = "enchanted_glow";
 pub(crate) const ITEM_FRAMES: &str = "item_frames";
 
-const ON: &str = "netfeez_aurora_lights.setting.on";
-const OFF: &str = "netfeez_aurora_lights.setting.off";
-const ON_INDEX: u32 = 0;
+/// Each switch and its default. Tinted light and the enchanted halo are not Minecraft's own look,
+/// so they start off.
+pub(crate) const ALL: [(&str, bool); 5] =
+    [(OTHER_PLAYERS, true), (DROPPED_ITEMS, true), (ITEM_FRAMES, true), (LIGHT_COLORS, false), (ENCHANTED_GLOW, false)];
 
-const OTHER_PLAYERS_LABEL: &str = "netfeez_aurora_lights.setting.other_players";
-const DROPPED_ITEMS_LABEL: &str = "netfeez_aurora_lights.setting.dropped_items";
-const LIGHT_COLORS_LABEL: &str = "netfeez_aurora_lights.setting.light_colors";
-const ENCHANTED_GLOW_LABEL: &str = "netfeez_aurora_lights.setting.enchanted_glow";
-const ITEM_FRAMES_LABEL: &str = "netfeez_aurora_lights.setting.item_frames";
-
-const OTHER_PLAYERS_TOOLTIP: &str = "netfeez_aurora_lights.setting.other_players.tooltip";
-const DROPPED_ITEMS_TOOLTIP: &str = "netfeez_aurora_lights.setting.dropped_items.tooltip";
-const LIGHT_COLORS_TOOLTIP: &str = "netfeez_aurora_lights.setting.light_colors.tooltip";
-const ENCHANTED_GLOW_TOOLTIP: &str = "netfeez_aurora_lights.setting.enchanted_glow.tooltip";
-const ITEM_FRAMES_TOOLTIP: &str = "netfeez_aurora_lights.setting.item_frames.tooltip";
+fn spec(key: &str, default: bool) -> SettingSpec {
+    SettingSpec::toggle(key, format!("lights.setting.{key}"), default).tooltip(format!("lights.setting.{key}.tooltip"))
+}
 
 pub(crate) fn register(r: &mut dyn Registrar) {
-    r.register_setting(toggle(OTHER_PLAYERS, OTHER_PLAYERS_LABEL, OTHER_PLAYERS_TOOLTIP, true))
-        .expect("register other_players setting");
-    r.register_setting(toggle(DROPPED_ITEMS, DROPPED_ITEMS_LABEL, DROPPED_ITEMS_TOOLTIP, true))
-        .expect("register dropped_items setting");
-    r.register_setting(toggle(LIGHT_COLORS, LIGHT_COLORS_LABEL, LIGHT_COLORS_TOOLTIP, false))
-        .expect("register light_colors setting");
-    r.register_setting(toggle(ENCHANTED_GLOW, ENCHANTED_GLOW_LABEL, ENCHANTED_GLOW_TOOLTIP, true))
-        .expect("register enchanted_glow setting");
-    r.register_setting(toggle(ITEM_FRAMES, ITEM_FRAMES_LABEL, ITEM_FRAMES_TOOLTIP, true))
-        .expect("register item_frames setting");
+    for (key, default) in ALL {
+        if let Err(e) = r.register_setting(spec(key, default)) {
+            eprintln!("[lights] the setting {key}: {e:?}");
+        }
+    }
+}
+
+fn on(host: &dyn ClientHost, key: &str) -> bool {
+    let default = ALL.iter().find(|(k, _)| *k == key).is_some_and(|(_, d)| *d);
+    matches!(spec(key, default).read(host.setting(MOD_ID, key).as_deref()), SettingValue::Toggle(true))
 }
 
 pub(crate) fn other_players(host: &dyn ClientHost) -> bool {
-    on(host, OTHER_PLAYERS, true)
+    on(host, OTHER_PLAYERS)
 }
 
 pub(crate) fn dropped_items(host: &dyn ClientHost) -> bool {
-    on(host, DROPPED_ITEMS, true)
+    on(host, DROPPED_ITEMS)
 }
 
 pub(crate) fn light_colors(host: &dyn ClientHost) -> bool {
-    on(host, LIGHT_COLORS, false)
+    on(host, LIGHT_COLORS)
 }
 
 pub(crate) fn enchanted_glow(host: &dyn ClientHost) -> bool {
-    on(host, ENCHANTED_GLOW, true)
+    on(host, ENCHANTED_GLOW)
 }
 
 pub(crate) fn item_frames(host: &dyn ClientHost) -> bool {
-    on(host, ITEM_FRAMES, true)
+    on(host, ITEM_FRAMES)
 }
 
-fn toggle(key: &str, label: &str, tooltip: &str, default_on: bool) -> SettingSpec {
-    let default = if default_on { 0 } else { 1 };
-    SettingSpec::choice(key, label, [ON, OFF], default).tooltip(tooltip)
-}
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-fn on(host: &dyn ClientHost, key: &str, default_on: bool) -> bool {
-    let fallback = if default_on { ON_INDEX } else { ON_INDEX + 1 };
-    host.setting_choice(key).unwrap_or(fallback) == ON_INDEX
+    /// Every language holds the same keys, and every switch has its label and tooltip.
+    #[test]
+    fn every_switch_is_named_in_every_language() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/lights/lang");
+        let keys = |lang: &str| -> Vec<String> {
+            let text = std::fs::read_to_string(root.join(format!("{lang}.json"))).unwrap();
+            let mut k: Vec<String> =
+                text.lines().filter_map(|l| l.trim().strip_prefix('"')?.split('"').next().map(str::to_owned)).collect();
+            k.sort();
+            k
+        };
+        let en = keys("en_us");
+        assert_eq!(en, keys("ar_sa"));
+        assert_eq!(en, keys("es_es"));
+        for (key, _) in ALL {
+            assert!(en.contains(&format!("lights.setting.{key}")), "{key}");
+            assert!(en.contains(&format!("lights.setting.{key}.tooltip")), "{key} tooltip");
+        }
+    }
+
+    #[test]
+    fn tint_and_halo_start_off() {
+        assert!(ALL.contains(&(LIGHT_COLORS, false)) && ALL.contains(&(ENCHANTED_GLOW, false)));
+    }
 }

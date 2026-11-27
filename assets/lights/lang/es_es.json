@@ -1,0 +1,12 @@
+{
+  "lights.setting.other_players": "Otros jugadores",
+  "lights.setting.other_players.tooltip": "Muestra el brillo de los objetos en mano de jugadores cercanos.",
+  "lights.setting.dropped_items": "Objetos caídos",
+  "lights.setting.dropped_items.tooltip": "Muestra el brillo de los objetos luminosos caídos replicados. Funciona sin un mod en el servidor.",
+  "lights.setting.item_frames": "Marcos de objetos",
+  "lights.setting.item_frames.tooltip": "Muestra el brillo de los objetos luminosos expuestos en marcos.",
+  "lights.setting.light_colors": "Colores de luz",
+  "lights.setting.light_colors.tooltip": "Tiñe el brillo de este mod y, con el shader pack complementario seleccionado, la luz de bloque coloreada.",
+  "lights.setting.enchanted_glow": "Brillo encantado",
+  "lights.setting.enchanted_glow.tooltip": "Añade un halo violeta tenue alrededor de objetos encantados, armaduras y objetos en marcos."
+}
