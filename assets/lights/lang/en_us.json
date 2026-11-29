@@ -1,12 +1,7 @@
 {
-  "lights.setting.other_players": "Other players' lights",
-  "lights.setting.other_players.tooltip": "A light in another player's hand lights the world around them.",
-  "lights.setting.dropped_items": "Dropped items",
-  "lights.setting.dropped_items.tooltip": "A glowing item lying on the ground lights its spot.",
-  "lights.setting.item_frames": "Item frames",
-  "lights.setting.item_frames.tooltip": "A glowing item in an item frame lights its spot.",
-  "lights.setting.light_colors": "Tinted light",
-  "lights.setting.light_colors.tooltip": "Tints the light by its source (warm torch, blue soul fire). Not Minecraft's own look.",
-  "lights.setting.enchanted_glow": "Enchanted halo",
-  "lights.setting.enchanted_glow.tooltip": "A faint glow around enchanted gear. Not Minecraft's own look."
+  "lights.setting.other_players": "Friends' glow",
+  "lights.setting.dropped_items": "Glow of dropped items",
+  "lights.setting.item_frames": "Glow of framed items",
+  "lights.setting.light_colors": "Coloured glow",
+  "lights.setting.enchanted_glow": "Enchanted glow"
 }

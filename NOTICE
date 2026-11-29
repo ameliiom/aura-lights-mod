@@ -5,4 +5,5 @@ This product is a fork of Aurora Lights 0.1.5 by NetFeez
 (https://github.com/NetFeez/aura-lights-mod), licensed under the Apache License, Version 2.0.
 Changes from upstream: renamed to Lights (id "lights"), pinned to the Horizon Nightly of
 2026-11-21 (f037744), settings as on/off switches with tinted light and the enchanted halo off by
-default, English, Arabic and Spanish names for every setting.
+default, worded as "glow" (never a light level), English and Arabic names for every setting
+(the upstream Spanish file and tooltips are dropped).

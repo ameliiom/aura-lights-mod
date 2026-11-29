@@ -1,12 +1,7 @@
 {
-  "lights.setting.other_players": "ضوء اللاعبين الثانيين",
-  "lights.setting.other_players.tooltip": "الضوء اللي في يد لاعب ثاني ينور اللي حوله.",
-  "lights.setting.dropped_items": "الأغراض اللي على الأرض",
-  "lights.setting.dropped_items.tooltip": "الغرض المضيء اللي طايح على الأرض ينور مكانه.",
-  "lights.setting.item_frames": "براويز الأغراض",
-  "lights.setting.item_frames.tooltip": "الغرض المضيء اللي في برواز ينور مكانه.",
-  "lights.setting.light_colors": "ضوء ملون",
-  "lights.setting.light_colors.tooltip": "يلون الضوء حسب مصدره (الشعلة دافية، نار الأرواح زرقا). مو شكل ماينكرافت الأصلي.",
-  "lights.setting.enchanted_glow": "هالة السحر",
-  "lights.setting.enchanted_glow.tooltip": "لمعة خفيفة حول العدة المسحورة. مو شكل ماينكرافت الأصلي."
+  "lights.setting.other_players": "توهّج صاحبك",
+  "lights.setting.dropped_items": "توهّج الأغراض اللي على الأرض",
+  "lights.setting.item_frames": "توهّج الأغراض اللي في البراويز",
+  "lights.setting.light_colors": "توهّج ملوّن",
+  "lights.setting.enchanted_glow": "توهّج العدة المسحورة"
 }
